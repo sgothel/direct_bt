@@ -36,9 +36,9 @@
 #include <csignal>
 
 #include <jau/cpp_lang_util.hpp>
-#include <jau/dfa_utf8_decode.hpp>
 #include <jau/basic_algos.hpp>
 #include <jau/darray.hpp>
+#include <jau/utf_dfa_decode.hpp>
 
 #include <direct_bt/DirectBT.hpp>
 
@@ -352,7 +352,7 @@ class MyGATTEventListener : public BTGattCharListener { // NOLINT(misc-use-inter
             jau_fprintf_td(stderr, "**[%2.2zu.%2.2zu]     Value R: %s ******\n", i, j, char_value);
         } else {
             jau_fprintf_td(stderr, "**[%2.2zu.%2.2zu]     Value R: %s ******\n", i, j, char_value);
-            jau_fprintf_td(stderr, "**[%2.2zu.%2.2zu]     Value S: %s ******\n", i, j, jau::dfa_utf8_decode(char_value.get_ptr(), char_value.size()));
+            jau_fprintf_td(stderr, "**[%2.2zu.%2.2zu]     Value S: %s ******\n", i, j, jau::utf::dfa::decode_u8(char_value.get_ptr(), char_value.get_ptr()+char_value.size()));
         }
     }
 
@@ -372,7 +372,7 @@ class MyGATTEventListener : public BTGattCharListener { // NOLINT(misc-use-inter
             jau_fprintf_td(stderr, "**[%2.2zu.%2.2zu]     Value R: %s ******\n", i, j, char_value);
         } else {
             jau_fprintf_td(stderr, "**[%2.2zu.%2.2zu]     Value R: %s ******\n", i, j, char_value);
-            jau_fprintf_td(stderr, "**[%2.2zu.%2.2zu]     Value S: %s ******\n", i, j, jau::dfa_utf8_decode(char_value.get_ptr(), char_value.size()));
+            jau_fprintf_td(stderr, "**[%2.2zu.%2.2zu]     Value S: %s ******\n", i, j, jau::utf::dfa::decode_u8(char_value.get_ptr(), char_value.get_ptr()+char_value.size()));
         }
     }
 };
@@ -566,7 +566,7 @@ static void processReadyDevice(const BTDeviceRef& device) {
                 if( serviceChar->hasProperties(BTGattChar::PropertyBitVal::Read) ) {
                     POctets value(BTGattHandler::number(BTGattHandler::Defaults::MAX_ATT_MTU), 0, jau::lb_endian_t::little);
                     if( serviceChar->readValue(value) ) {
-                        std::string sval = dfa_utf8_decode(value.get_ptr(), value.size());
+                        std::string sval = jau::utf::dfa::decode_u8(value.get_ptr(), value.get_ptr()+value.size());
                         {
                             jau_fprintf_td(stderr, "  [%2.2zu.%2.2zu]     value: %s ('%s')\n", (int)i, (int)j, value, sval);
                         }

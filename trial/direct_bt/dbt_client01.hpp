@@ -263,7 +263,7 @@ class DBTClient01 : public DBTClientTest {
                             charDecl->value_type->toUUID128String(), (tR-timestamp));
                     jau_fprintf_td(stderr, "**    Characteristic: %s ******\n", charDecl->toString());
                     jau_fprintf_td(stderr, "**    Value R: %s ******\n", char_value);
-                    jau_fprintf_td(stderr, "**    Value S: %s ******\n", jau::dfa_utf8_decode(char_value.get_ptr(), char_value.size()));
+                    jau_fprintf_td(stderr, "**    Value S: %s ******\n", jau::utf::dfa::decode_u8(char_value.get_ptr(), char_value.get_ptr()+char_value.size()));
                 }
                 parent.notificationsReceived++;
             }
@@ -278,7 +278,7 @@ class DBTClient01 : public DBTClientTest {
                             charDecl->value_type->toUUID128String(), (tR-timestamp), confirmationSent);
                     jau_fprintf_td(stderr, "**    Characteristic: %s ******\n", charDecl->toString());
                     jau_fprintf_td(stderr, "**    Value R: %s ******\n", char_value);
-                    jau_fprintf_td(stderr, "**    Value S: %s ******\n", jau::dfa_utf8_decode(char_value.get_ptr(), char_value.size()));
+                    jau_fprintf_td(stderr, "**    Value S: %s ******\n", jau::utf::dfa::decode_u8(char_value.get_ptr(), char_value.get_ptr()+char_value.size()));
                 }
                 parent.indicationsReceived++;
             }
@@ -493,7 +493,7 @@ class DBTClient01 : public DBTClientTest {
                             if( serviceChar->hasProperties(BTGattChar::PropertyBitVal::Read) ) {
                                 POctets value(BTGattHandler::number(BTGattHandler::Defaults::MAX_ATT_MTU), 0, jau::lb_endian_t::little);
                                 if( serviceChar->readValue(value) ) {
-                                    std::string sval = dfa_utf8_decode(value.get_ptr(), value.size());
+                                    std::string sval = jau::utf::dfa::decode_u8(value.get_ptr(), value.get_ptr()+value.size());
                                     if( GATT_VERBOSE ) {
                                         jau_fprintf_td(stderr, "  [%2.2zu.%2.2zu]     value: %s ('%s')\n", i, j, value, sval);
                                     }

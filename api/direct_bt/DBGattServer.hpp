@@ -38,7 +38,7 @@
 #include <jau/darray.hpp>
 #include <jau/cow_darray.hpp>
 #include <jau/uuid.hpp>
-#include <jau/dfa_utf8_decode.hpp>
+#include <jau/utf_dfa_decode.hpp>
 
 #include "BTTypes0.hpp"
 
@@ -224,7 +224,7 @@ namespace direct_bt {
                 const std::string_view len = variable_length ? "var" : "fixed";
                 return jau_format_string("Desc[type 0x%s, handle %#x, value[len %s, %s '%s'], %s]",
                     type, handle, len, value,
-                    jau::dfa_utf8_decode(value.get_ptr(), value.size()), javaObjectToString());
+                    jau::utf::dfa::decode_u8(value.get_ptr(), value.get_ptr()+value.size()), javaObjectToString());
             }
     };
     inline bool operator==(const DBGattDesc& lhs, const DBGattDesc& rhs) noexcept
@@ -471,7 +471,7 @@ namespace direct_bt {
                 {
                     const DBGattDescRef ud = getUserDescription();
                     if( nullptr != ud ) {
-                        char_name = jau_format_string(", '%s'", jau::dfa_utf8_decode( ud->getValue().get_ptr(), ud->getValue().size() ));
+                        char_name = jau_format_string(", '%s'", jau::utf::dfa::decode_u8(ud->getValue().get_ptr(), ud->getValue().get_ptr()+ud->getValue().size()));
                     }
                 }
                 if( hasProperties(BTGattChar::PropertyBitVal::Notify) || hasProperties(BTGattChar::PropertyBitVal::Indicate) ) {
@@ -480,7 +480,7 @@ namespace direct_bt {
                 const std::string_view len = variable_length ? "var" : "fixed";
                 return jau_format_string("Char[handle [%#x..%#x], props %#x %s%s, value[type 0x%s, handle %#x, len %s, %s '%s'], ccd-idx %d%s, %s]",
                        handle, end_handle, *properties, properties, char_name, value_type->toString(),
-                       value_handle, len, value.toString(), jau::dfa_utf8_decode( value.get_ptr(), value.size() ),
+                       value_handle, len, value.toString(), jau::utf::dfa::decode_u8(value.get_ptr(), value.get_ptr()+value.size()),
                        clientCharConfigIndex, notify_str, javaObjectToString());
             }
     };

@@ -21,7 +21,6 @@ set (direct_bt_LIB_SRCS
   ${PROJECT_SOURCE_DIR}/jaulib/src/base_codec.cpp
   ${PROJECT_SOURCE_DIR}/jaulib/src/cpuid.cpp
   ${PROJECT_SOURCE_DIR}/jaulib/src/debug.cpp
-  ${PROJECT_SOURCE_DIR}/jaulib/src/dfa_utf8_decode.cpp
   ${PROJECT_SOURCE_DIR}/jaulib/src/environment.cpp
   ${PROJECT_SOURCE_DIR}/jaulib/src/eui48.cpp
   ${PROJECT_SOURCE_DIR}/jaulib/src/file_util.cpp
@@ -31,6 +30,7 @@ set (direct_bt_LIB_SRCS
   ${PROJECT_SOURCE_DIR}/jaulib/src/string_cfmt.cpp
   ${PROJECT_SOURCE_DIR}/jaulib/src/uuid.cpp
   ${PROJECT_SOURCE_DIR}/jaulib/src/unix/user_info.cpp
+  ${PROJECT_SOURCE_DIR}/jaulib/src/utf_utf8_dfa_decode.cpp
   ${PROJECT_SOURCE_DIR}/src/direct_bt/ieee11073/DataTypes.cpp
   ${PROJECT_SOURCE_DIR}/src/direct_bt/ATTPDUTypes.cpp
   ${PROJECT_SOURCE_DIR}/src/direct_bt/BTAdapter.cpp
@@ -69,7 +69,7 @@ add_library (direct_bt SHARED ${direct_bt_LIB_SRCS})
 target_compile_options(direct_bt PUBLIC ${direct_bt_CXX_FLAGS})
 target_link_options(direct_bt PUBLIC ${direct_bt_SHARED_LINKER_FLAGS})
 target_link_libraries (
-  direct_bt 
+  direct_bt
   tinycrypt
   ${LIBUNWIND_LIBNAME}
   ${CMAKE_THREAD_LIBS_INIT}

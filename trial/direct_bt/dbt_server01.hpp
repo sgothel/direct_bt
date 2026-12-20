@@ -477,7 +477,7 @@ class DBTServer01 : public DBTServerTest {
                     const bool match = parent.matches(device);
                     if( GATT_VERBOSE ) {
                         jau_fprintf_td(stderr, "****** Server GATT::writeCharValue(match %d): %s '%s' @ %u from %s, to\n  %s\n    %s\n",
-                                match, value, jau::dfa_utf8_decode( value.get_ptr(), value.size() ),
+                                match, value, jau::utf::dfa::decode_u8( value.get_ptr(), value.get_ptr()+value.size() ),
                                 value_offset, device->toString(), s->toString(), c->toString());
                     }
                     return match;
@@ -524,7 +524,7 @@ class DBTServer01 : public DBTServerTest {
                     const bool match = parent.matches(device);
                     if( GATT_VERBOSE ) {
                         jau_fprintf_td(stderr, "****** Server GATT::writeDescValue(match %d): %s '%s' @ %u from %s\n  %s\n    %s\n      %s\n",
-                                match, value, jau::dfa_utf8_decode( value.get_ptr(), value.size() ),
+                                match, value, jau::utf::dfa::decode_u8( value.get_ptr(), value.get_ptr()+value.size() ),
                                 value_offset,
                                 device->toString(), s->toString(), c->toString(), d->toString());
                     }

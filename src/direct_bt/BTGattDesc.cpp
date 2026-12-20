@@ -97,7 +97,7 @@ bool BTGattDesc::writeValue() noexcept {
 std::string BTGattDesc::toString() const noexcept {
     return "Desc[type 0x"+type->toString()+", handle "+jau::toHexString(handle)+
            ", value["+value.toString()+
-           " '" + jau::dfa_utf8_decode( value.get_ptr(), value.size() ) + "'"+
+           " '" + jau::utf::dfa::decode_u8( value.get_ptr(), value.get_ptr()+value.size() ) + "'"+
            "]]";
 }
 

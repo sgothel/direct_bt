@@ -32,9 +32,9 @@
 #include <csignal>
 
 #include <jau/cpp_lang_util.hpp>
-#include <jau/dfa_utf8_decode.hpp>
 #include <jau/basic_algos.hpp>
 #include <jau/darray.hpp>
+#include <jau/utf_dfa_decode.hpp>
 
 #include <direct_bt/DirectBT.hpp>
 
@@ -467,7 +467,7 @@ class MyGATTServerListener : public DBGattServer::Listener { // NOLINT(misc-use-
         bool writeCharValue(const BTDeviceRef& device, const DBGattServiceRef& s, const DBGattCharRef& c, const jau::TROOctets & value, const uint16_t value_offset) override {
             const bool match = matches(device);
             jau_fprintf_td(stderr, "****** GATT::writeCharValue(match %d): %s '%s' @ %u from %s, to\n  %s\n    %s\n",
-                    match, value, jau::dfa_utf8_decode( value.get_ptr(), value.size() ),
+                    match, value, jau::utf::dfa::decode_u8(value.get_ptr(), value.get_ptr()+value.size()),
                     value_offset,
                     device->toString(), s->toString(), c->toString());
             return match;
@@ -491,7 +491,7 @@ class MyGATTServerListener : public DBGattServer::Listener { // NOLINT(misc-use-
         bool writeDescValue(const BTDeviceRef& device, const DBGattServiceRef& s, const DBGattCharRef& c, const DBGattDescRef& d, const jau::TROOctets & value, const uint16_t value_offset) override {
             const bool match = matches(device);
             jau_fprintf_td(stderr, "****** GATT::writeDescValue(match %d): %s '%s' @ %u from %s\n  %s\n    %s\n      %s\n",
-                    match, value, jau::dfa_utf8_decode( value.get_ptr(), value.size() ),
+                    match, value, jau::utf::dfa::decode_u8(value.get_ptr(), value.get_ptr()+value.size()),
                     value_offset,
                     device->toString(), s->toString(), c->toString(), d->toString());
             return match;

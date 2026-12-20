@@ -33,9 +33,9 @@
 #include <csignal>
 
 #include <jau/cpp_lang_util.hpp>
-#include <jau/dfa_utf8_decode.hpp>
 #include <jau/basic_algos.hpp>
 #include <jau/darray.hpp>
+#include <jau/utf_dfa_decode.hpp>
 
 #include <direct_bt/DirectBT.hpp>
 
@@ -297,7 +297,7 @@ class NativeGattToServerCharListener : public BTGattHandler::NativeGattCharListe
         jau_fprintf_td(stderr, "%s*  -> %s : Notify: handle %s\n",
                 devFromServerS, devToClientS, jau::toHexString(char_handle));
         jau_fprintf_td(stderr, "    raw : %s\n", char_value);
-        jau_fprintf_td(stderr, "    utf8: %s\n", jau::dfa_utf8_decode(char_value.get_ptr(), char_value.size()));
+        jau_fprintf_td(stderr, "    utf8: %s\n", jau::utf::dfa::decode_u8(char_value.get_ptr(), char_value.get_ptr()+char_value.size()));
         jau_fprintf_td(stderr, "\n");
         std::shared_ptr<BTGattHandler> gh = nullptr != devToClient ? devToClient->getGattHandler() : nullptr;
         if( nullptr != gh ) {
@@ -317,7 +317,7 @@ class NativeGattToServerCharListener : public BTGattHandler::NativeGattCharListe
         jau_fprintf_td(stderr, "%s*  -> %s : Indication: handle %s, confirmed %d\n",
                 devFromServerS, devToClientS, jau::toHexString(char_handle), confirmationSent);
         jau_fprintf_td(stderr, "    raw : %s\n", char_value);
-        jau_fprintf_td(stderr, "    utf8: %s\n", jau::dfa_utf8_decode(char_value.get_ptr(), char_value.size()));
+        jau_fprintf_td(stderr, "    utf8: %s\n", jau::utf::dfa::decode_u8(char_value.get_ptr(), char_value.get_ptr()+char_value.size()));
         jau_fprintf_td(stderr, "\n");
         std::shared_ptr<BTGattHandler> gh = nullptr != devToClient ? devToClient->getGattHandler() : nullptr;
         if( nullptr != gh ) {
@@ -356,7 +356,7 @@ class NativeGattToServerCharListener : public BTGattHandler::NativeGattCharListe
         jau_fprintf_td(stderr, "%s   -> %s*: Write-Req: handle %s, with_response %d\n",
                 clientSourceS, serverDestS, jau::toHexString(handle), with_response);
         jau_fprintf_td(stderr, "    raw : %s\n", data);
-        jau_fprintf_td(stderr, "    utf8: %s\n", jau::dfa_utf8_decode(data.get_ptr(), data.size()));
+        jau_fprintf_td(stderr, "    utf8: %s\n", jau::utf::dfa::decode_u8(data.get_ptr(), data.get_ptr()+data.size()));
         jau_fprintf_td(stderr, "    sections: ");
         for(Section s : sections) {
             jau_fprintf(stderr, "%s, ", s.toString());
@@ -394,7 +394,7 @@ class NativeGattToServerCharListener : public BTGattHandler::NativeGattCharListe
                 jau::toHexString(handle), value_offset, AttErrorRsp::getErrorCodeString(error_reply));
         if( 0 < data_reply.size() ) {
             jau_fprintf_td(stderr, "    raw : %s\n", data_reply);
-            jau_fprintf_td(stderr, "    utf8: %s\n", jau::dfa_utf8_decode(data_reply.get_ptr(), data_reply.size()));
+            jau_fprintf_td(stderr, "    utf8: %s\n", jau::utf::dfa::decode_u8(data_reply.get_ptr(), data_reply.get_ptr()+data_reply.size()));
         } else {
             jau_fprintf_td(stderr, "    pdu : %s\n", pduReply);
         }

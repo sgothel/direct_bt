@@ -29,9 +29,9 @@
 #include <cstdint>
 #include <cstdio>
 
-#include <jau/dfa_utf8_decode.hpp>
 #include <jau/debug.hpp>
 #include <jau/type_info.hpp>
+#include <jau/utf_dfa_decode.hpp>
 
 #include "BTDevice.hpp"
 #include "BTGattService.hpp"
@@ -70,7 +70,7 @@ std::string BTGattChar::toString() const noexcept {
     {
         BTGattDescRef ud = getUserDescription();
         if( nullptr != ud ) {
-            jau_append_string(char_name, ", '%s'", dfa_utf8_decode( ud->value.get_ptr(), ud->value.size() ));
+            jau_append_string(char_name, ", '%s'", jau::utf::dfa::decode_u8(ud->value.get_ptr(), ud->value.get_ptr()+ud->value.size()));
         }
     }
     if( 0 < descriptorList.size() ) {
@@ -105,7 +105,7 @@ std::string BTGattChar::toShortString() const noexcept {
     {
         BTGattDescRef ud = getUserDescription();
         if( nullptr != ud ) {
-            jau_append_string(char_name, ", '%s'", dfa_utf8_decode( ud->value.get_ptr(), ud->value.size() ));
+            jau_append_string(char_name, ", '%s'", jau::utf::dfa::decode_u8(ud->value.get_ptr(), ud->value.get_ptr()+ud->value.size()));
         }
     }
     std::string notify_str;
