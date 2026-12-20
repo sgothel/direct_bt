@@ -57,12 +57,6 @@ public abstract class DBTObject extends DBTNativeDownlink implements BTObject
     }
 
     @Override
-    protected void finalize()
-    {
-        close();
-    }
-
-    @Override
     public synchronized void close() {
         delete();
     }

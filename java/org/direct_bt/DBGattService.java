@@ -128,11 +128,6 @@ public final class DBGattService implements AutoCloseable
     }
     private static native void dtorImpl(final long nativeInstance);
 
-    @Override
-    public void finalize() {
-        close();
-    }
-
     public DBGattChar findGattChar(final String char_uuid) {
         for(final DBGattChar c : characteristics) {
             if( char_uuid.equals( c.getValueType() ) ) {

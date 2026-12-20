@@ -130,11 +130,6 @@ public final class EInfoReport implements AutoCloseable, Cloneable
     }
     private static native void dtorImpl(final long nativeInstance);
 
-    @Override
-    public void finalize() {
-        close();
-    }
-
     /**
      * Reset all data fields.
      */

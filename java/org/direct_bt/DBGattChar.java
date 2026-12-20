@@ -197,11 +197,6 @@ public final class DBGattChar implements AutoCloseable
     }
     private static native void dtorImpl(final long nativeInstance);
 
-    @Override
-    public void finalize() {
-        close();
-    }
-
     public boolean hasProperties(final GattCharPropertySet.Type bit) {
         return properties.isSet(bit);
     }

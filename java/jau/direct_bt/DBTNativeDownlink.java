@@ -78,12 +78,6 @@ public abstract class DBTNativeDownlink
      */
     protected final boolean isNativeValid() { return isNativeValid.get(); }
 
-    @Override
-    protected void finalize()
-    {
-        delete();
-    }
-
     /**
      * Deletes the {@code nativeInstance} in the following order
      * <ol>

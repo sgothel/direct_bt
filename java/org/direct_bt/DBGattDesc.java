@@ -119,11 +119,6 @@ public final class DBGattDesc implements AutoCloseable
     }
     private static native void dtorImpl(final long nativeInstance);
 
-    @Override
-    public void finalize() {
-        close();
-    }
-
     /** Fill value with zero bytes. */
     public native void bzero();
 

@@ -293,9 +293,6 @@ public class BTGattCmd implements AutoCloseable
         verbose = DEBUG;
     }
 
-    @Override
-    public void finalize() { close(); }
-
     public void setResponseMinSize(final int v) { rspMinSize = v; }
     public void setDataCallback(final DataCallback dcb) { dataCallback = dcb; }
 

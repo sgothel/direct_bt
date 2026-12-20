@@ -310,11 +310,6 @@ public class DBTManager implements BTManager
     }
 
     @Override
-    protected final void finalize() {
-        shutdown();
-    }
-
-    @Override
     public final void shutdown() {
         for(final Iterator<BTAdapter> ia= adapters.iterator(); ia.hasNext(); ) {
             final DBTAdapter a = (DBTAdapter)ia.next();

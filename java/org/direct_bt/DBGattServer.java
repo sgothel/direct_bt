@@ -78,11 +78,6 @@ public final class DBGattServer implements AutoCloseable
         }
         private static native void dtorImpl(final long nativeInstance);
 
-        @Override
-        public void finalize() {
-            close();
-        }
-
         /**
          * Notification that device got connected.
          *
@@ -257,11 +252,6 @@ public final class DBGattServer implements AutoCloseable
         }
     }
     private static native void dtorImpl(final long nativeInstance);
-
-    @Override
-    public void finalize() {
-        close();
-    }
 
     /**
      * Ctor using default maximum ATT_MTU of 512+1
