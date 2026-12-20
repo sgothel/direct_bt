@@ -82,4 +82,4 @@ class TestDBTClientServer41_HWError : public DBTClientServer1x { // NOLINT(misc-
 
 };
 
-METHOD_AS_TEST_CASE( TestDBTClientServer41_HWError::test40_ClientReset01, "ClientServer 41 Hardware-Error Trial", "[trial][serverclient][reset]");
+METHOD_AS_TEST_CASE( TestDBTClientServer41_HWError::test40_ClientReset01, "ClientServer 41 Hardware-Error Trial", "[trial][serverclient][reset]"); // NOLINT(bugprone-throwing-static-initialization)

@@ -68,5 +68,5 @@ class TestDBTClientServer30_SC1 : public DBTClientServer1x { // NOLINT(misc-use-
 
 };
 
-METHOD_AS_TEST_CASE( TestDBTClientServer30_SC1::test10_FullCycle_EncOnlyNo1, "ClientServer 30 SC1 EncOnly Trial", "[trial][serverclient][fullcycle][sc1][enconly][newpairing]");
-METHOD_AS_TEST_CASE( TestDBTClientServer30_SC1::test20_FullCycle_EncOnlyNo2, "ClientServer 31 SC1 EncOnly Trial", "[trial][serverclient][fullcycle][sc1][enconly][prepaired]");
+METHOD_AS_TEST_CASE( TestDBTClientServer30_SC1::test10_FullCycle_EncOnlyNo1, "ClientServer 30 SC1 EncOnly Trial", "[trial][serverclient][fullcycle][sc1][enconly][newpairing]"); // NOLINT(bugprone-throwing-static-initialization)
+METHOD_AS_TEST_CASE( TestDBTClientServer30_SC1::test20_FullCycle_EncOnlyNo2, "ClientServer 31 SC1 EncOnly Trial", "[trial][serverclient][fullcycle][sc1][enconly][prepaired]"); // NOLINT(bugprone-throwing-static-initialization)

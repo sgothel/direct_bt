@@ -81,4 +81,4 @@ class TestDBTClientServer40_Reset : public DBTClientServer1x { // NOLINT(misc-us
 
 };
 
-METHOD_AS_TEST_CASE( TestDBTClientServer40_Reset::test40_ClientReset01, "ClientServer 40 Reset Trial", "[trial][serverclient][reset]");
+METHOD_AS_TEST_CASE( TestDBTClientServer40_Reset::test40_ClientReset01, "ClientServer 40 Reset Trial", "[trial][serverclient][reset]"); // NOLINT(bugprone-throwing-static-initialization)

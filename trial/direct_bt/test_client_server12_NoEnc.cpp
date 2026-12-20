@@ -68,5 +68,5 @@ class TestDBTClientServer12_NoEnc : public DBTClientServer1x { // NOLINT(misc-us
 
 };
 
-METHOD_AS_TEST_CASE( TestDBTClientServer12_NoEnc::test02_FullCycle_EncNone, "ClientServer 12 NoEnc Trial", "[trial][clientserver][fullcycle][noenc]");
-METHOD_AS_TEST_CASE( TestDBTClientServer12_NoEnc::test03_FullCycle_EncNone, "ClientServer 13 NoEnc Trial", "[trial][clientserver][fullcycle][noenc]");
+METHOD_AS_TEST_CASE( TestDBTClientServer12_NoEnc::test02_FullCycle_EncNone, "ClientServer 12 NoEnc Trial", "[trial][clientserver][fullcycle][noenc]"); // NOLINT(bugprone-throwing-static-initialization)
+METHOD_AS_TEST_CASE( TestDBTClientServer12_NoEnc::test03_FullCycle_EncNone, "ClientServer 13 NoEnc Trial", "[trial][clientserver][fullcycle][noenc]"); // NOLINT(bugprone-throwing-static-initialization)
